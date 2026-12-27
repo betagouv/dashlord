@@ -1,20 +1,20 @@
 {
   "scan": {
     "algorithmVersion": 4,
-    "grade": "C",
+    "grade": "B",
     "error": null,
-    "score": 50,
+    "score": 75,
     "statusCode": 200,
-    "testsFailed": 3,
-    "testsPassed": 7,
+    "testsFailed": 2,
+    "testsPassed": 8,
     "testsQuantity": 10,
     "responseHeaders": {
       "server": "nginx/1.30.1",
-      "date": "Sun, 06 Dec 2026 13:46:07 GMT",
+      "date": "Sun, 27 Dec 2026 16:04:59 GMT",
       "content-type": "text/html;charset=utf-8",
       "transfer-encoding": "chunked",
       "vary": "Accept-Encoding",
-      "content-security-policy-report-only": "script-src 'self' https://stats.data.gouv.fr/matomo.js 'sha256-JJPC8IbpJ0O0OuEfxCXDvSr4L5glY32NC3X9RXC+TRE=' 'sha256-2a3WTMemdDq7wAKj+WfjxWv1pRItGzDsw85uaR1gVKc='; object-src 'none'; base-uri 'self'; report-uri https://errors.data.gouv.fr/api/30/security/?sentry_key=41bc422f2d704f5bab0981b59f449328&sentry_environment=www.data.gouv.fr; report-to csp",
+      "content-security-policy": "script-src 'self' https://stats.data.gouv.fr/matomo.js 'sha256-p9yH+CBjiM/zK7liiKqNaVxf493NMXPvZYZ4cfP5wFw=' 'sha256-TAGW45T5LyNLguFKg9pf7+sP0UzFLYUwPO8TAQ8PoYc='; object-src 'none'; base-uri 'self'; report-uri https://errors.data.gouv.fr/api/30/security/?sentry_key=41bc422f2d704f5bab0981b59f449328&sentry_environment=www.data.gouv.fr; report-to csp",
       "reporting-endpoints": "csp=\"https://errors.data.gouv.fr/api/30/security/?sentry_key=41bc422f2d704f5bab0981b59f449328&sentry_environment=www.data.gouv.fr\"",
       "x-powered-by": "Nuxt",
       "x-cache-status": "HIT",
@@ -25,14 +25,45 @@
   "tests": {
     "content-security-policy": {
       "expectation": "csp-implemented-with-no-unsafe",
-      "pass": false,
-      "result": "csp-not-implemented-but-reporting-enabled",
-      "scoreModifier": -25,
-      "data": null,
-      "http": false,
+      "pass": true,
+      "result": "csp-implemented-with-unsafe-inline-in-style-src-only",
+      "scoreModifier": 0,
+      "data": {
+        "script-src": [
+          "'self'",
+          "'sha256-p9yh+cbjim/zk7liikqnavxf493nmxpvzyz4cfp5wfw='",
+          "'sha256-tagw45t5lynlgufkg9pf7+sp0uzflyuwpo8taq8poyc='",
+          "https://stats.data.gouv.fr/matomo.js"
+        ],
+        "object-src": [
+          "'none'"
+        ],
+        "base-uri": [
+          "'self'"
+        ],
+        "report-uri": [
+          "https://errors.data.gouv.fr/api/30/security/?sentry_key=41bc422f2d704f5bab0981b59f449328&sentry_environment=www.data.gouv.fr"
+        ],
+        "report-to": [
+          "csp"
+        ]
+      },
+      "http": true,
       "meta": false,
-      "policy": null,
-      "numPolicies": 0
+      "policy": {
+        "antiClickjacking": false,
+        "defaultNone": false,
+        "insecureBaseUri": false,
+        "insecureFormAction": true,
+        "insecureSchemeActive": false,
+        "insecureSchemePassive": false,
+        "strictDynamic": false,
+        "unsafeEval": false,
+        "unsafeInline": false,
+        "unsafeInlineStyle": true,
+        "unsafeObjects": false
+      },
+      "numPolicies": 1
     },
     "cookies": {
       "expectation": "cookies-secure-with-httponly-sessions",
