@@ -184,8 +184,8 @@
               "id"           : "FS_KEMs",
               "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
               "port"         : "443",
-              "severity"     : "LOW",
-              "finding"      : "No KEMs offered"
+              "severity"     : "MEDIUM",
+              "finding"      : "No KEMs offered, no PQ safe key exchange"
           }
 ,         {
               "id"           : "FS_ECDHE_curves",
@@ -367,7 +367,7 @@
               "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
               "port"         : "443",
               "severity"     : "OK",
-              "finding"      : "131 >= 60 days"
+              "finding"      : "96 >= 60 days"
           }
 ,         {
               "id"           : "cert_notBefore",
@@ -555,135 +555,15 @@
               "id"           : "HTTP_status_code",
               "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
               "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "200 OK ('/')"
+              "severity"     : "WARN",
+              "finding"      : "HTTP header request failed"
           }
 ,         {
-              "id"           : "HTTP_clock_skew",
+              "id"           : "scanProblem",
               "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
               "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "0 seconds from localtime"
-          }
-,         {
-              "id"           : "HTTP_headerTime",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "1795344337"
-          }
-,         {
-              "id"           : "HSTS_time",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "OK",
-              "finding"      : "730 days (=63072000 seconds) > 15552000 seconds"
-          }
-,         {
-              "id"           : "HSTS_subdomains",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "only for this domain"
-          }
-,         {
-              "id"           : "HSTS_preload",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "domain is NOT marked for preloading"
-          }
-,         {
-              "id"           : "HPKP",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "No support for HTTP Public Key Pinning"
-          }
-,         {
-              "id"           : "banner_server",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "nginx"
-          }
-,         {
-              "id"           : "banner_application",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "No application banner found"
-          }
-,         {
-              "id"           : "cookie_count",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "2 at '/'"
-          }
-,         {
-              "id"           : "cookie_secure",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "1/2 at '/' marked as secure"
-          }
-,         {
-              "id"           : "cookie_httponly",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "OK",
-              "finding"      : "All (2) at '/' marked as HttpOnly"
-          }
-,         {
-              "id"           : "X-Frame-Options",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "OK",
-              "finding"      : "SAMEORIGIN"
-          }
-,         {
-              "id"           : "X-Content-Type-Options",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "OK",
-              "finding"      : "nosniff"
-          }
-,         {
-              "id"           : "Content-Security-Policy",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "OK",
-              "finding"      : "img-src 'self' data: blob: *.openstreetmap.org *.cloud.ovh.net image.crisp.chat * static.demarches-simplifiees.fr stats.data.gouv.fr; script-src 'self' 'unsafe-eval' 'unsafe-inline' blob: client.crisp.chat static.suite.anct.gouv.fr stats.data.gouv.fr; style-src 'self' 'unsafe-inline' client.crisp.chat; connect-src 'self' client.crisp.chat wss://client.relay.crisp.chat storage.crisp.chat lasuite.numerique.gouv.fr app.franceconnect.gouv.fr openmaptiles.data.gouv.fr openmaptiles.geo.data.gouv.fr openmaptiles.github.io tiles.geo.api.gouv.fr data.geopf.fr pmtiles-data.s3.rbx.io.cloud.ovh.net demarche.numerique.gouv.fr www.demarches-simplifiees.fr sentry.io static.demarches-simplifiees.fr data.geopf.fr data.education.gouv.fr geo.api.gouv.fr stats.data.gouv.fr; frame-src 'self' stats.data.gouv.fr static.demarches-simplifiees.fr *.crisp.help; default-src 'self' data: blob: 'report-sample' static.suite.anct.gouv.fr fonts.gstatic.com in-automate.sendinblue.com player.vimeo.com app.franceconnect.gouv.fr client.crisp.chat image.crisp.chat storage.crisp.chat *.crisp.help *.sibautomation.com sibautomation.com sentry.io static.demarches-simplifiees.fr; base-uri 'self'"
-          }
-,         {
-              "id"           : "X-XSS-Protection",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "0"
-          }
-,         {
-              "id"           : "Referrer-Policy",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "strict-origin-when-cross-origin"
-          }
-,         {
-              "id"           : "Cache-Control",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "finding"      : "max-age=0, private, must-revalidate"
-          }
-,         {
-              "id"           : "banner_reverseproxy",
-              "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
-              "port"         : "443",
-              "severity"     : "INFO",
-              "cwe"          : "CWE-200",
-              "finding"      : "--"
+              "severity"     : "WARN",
+              "finding"      : "HTTP header was repeatedly zero."
           }
 ,         {
               "id"           : "heartbleed",
@@ -751,10 +631,10 @@
               "id"           : "BREACH",
               "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
               "port"         : "443",
-              "severity"     : "MEDIUM",
+              "severity"     : "WARN",
               "cve"          : "CVE-2013-3587",
               "cwe"          : "CWE-310",
-              "finding"      : "potentially VULNERABLE, gzip HTTP compression detected  - only supplied '/' tested"
+              "finding"      : "Test failed as HTTP request stalled and was terminated"
           }
 ,         {
               "id"           : "POODLE_SSL",
@@ -993,7 +873,7 @@
               "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
               "port"         : "443",
               "severity"     : "INFO",
-              "finding"      : "TLSv1.3 TLS_AES_128_GCM_SHA256"
+              "finding"      : "No connection"
           }
 ,         {
               "id"           : "clientsimulation-safari_184_ios_184",
@@ -1182,6 +1062,6 @@
               "ip"           : "www.demarches-simplifiees.fr/176.31.79.200",
               "port"         : "443",
               "severity"     : "INFO",
-              "finding"      : "108"
+              "finding"      : "497"
           }
 ]
